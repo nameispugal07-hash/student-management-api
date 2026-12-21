@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "http://localhost:5000/api" }],
+  "item": [
+    {
+      "name": "Register student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/students",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Pugalenthi P\",\n  \"email\": \"pugal@example.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"CSE (AI & ML)\",\n  \"year\": 3\n}" }
+      }
+    },
+    { "name": "Get all students", "request": { "method": "GET", "url": "{{base}}/students" } },
+    { "name": "Search students", "request": { "method": "GET", "url": "{{base}}/students?search=pugal" } },
+    { "name": "Get student by id", "request": { "method": "GET", "url": "{{base}}/students/1" } },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/students/1",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Pugalenthi P\",\n  \"email\": \"pugal@example.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"CSE (AI & ML)\",\n  \"year\": 4\n}" }
+      }
+    },
+    { "name": "Delete student", "request": { "method": "DELETE", "url": "{{base}}/students/1" } }
+  ]
+}
